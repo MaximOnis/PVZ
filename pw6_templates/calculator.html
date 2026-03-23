@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <title>Калькулятор</title>
+        <style>
+            body {
+                background-color: #2a2b2a;
+            }
+            .title {
+                padding: 10px;
+                text-align: center;
+                color: darkgrey;
+                font-size: 28px;
+                font-family: 'Lucida Grande', Arial, sans-serif;
+            }
+            .calculator {
+                background-color: #f7f8f8;
+                border-radius: 10px;
+                box-shadow: 0 0 10px;
+                padding: 20px;
+                width: calc(100% - 80px);
+                margin-top: 20px;
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 1000px;
+            }
+            .submit {
+                background-color: #393999;
+                border: none;
+                border-radius: 15px;
+                color: white;
+                padding: 10px 32px;
+                display: block;
+                font-size: 16px;
+                margin-left: auto;
+                margin-right: auto;
+                margin-top: 20px;
+            }
+            .submit:hover{
+                background-color: cornflowerblue;
+                transition: 0.2s;
+            }
+            label {
+                color: black;
+                font-size: 14px;
+                padding: 5px;
+            }
+            input {
+                width: 90px;
+            }
+            td{
+                text-align: center;
+                padding: 10px;
+            }
+            .header_table{
+                writing-mode: vertical-lr;
+            }
+            table, th, td{
+                width: 90%;
+                height: 90%;
+                border: 2px solid;
+                border-collapse: collapse;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .common{
+                margin: 20px;
+                text-align: center;
+            }
+            .navbar {
+            display: flex;
+            justify-content: center;
+        }
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .nav-item {
+            margin: 0 15px;
+            position: relative;
+        }
+        .nav-item a:hover,
+        .nav-item a.active {
+            color: #8d8acf;
+        }
+
+        .nav-item a {
+            border-radius: 0;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            padding: 5px 20px;
+            display: block;
+            background-color: rgb(51, 53, 83);
+        }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="../pw1">Практична №1</a></li>
+                <li class="nav-item"><a href="../pw2">Практична №2</a></li>
+                <li class="nav-item"><a href="../pw3">Практична №3</a></li>
+                <li class="nav-item"><a href="../pw4">Практична №4</a></li>
+                <li class="nav-item"><a href="../pw5">Практична №5</a></li>
+                <li class="nav-item"><a href="../pw6">Практична №6</a></li>
+            </ul>
+        </nav>
+        </header>
+        <p class="title">
+            Калькулятор
+        </p>
+        <div class="calculator">
+            <form action="/pw6/calc" method="post">
+                <label for="nu">η<sub>н</sub>:</label>
+                <input type="text" id="nu" name="nu" class="common">
+                <label for="cos">cosφ:</label>
+                <input type="text" id="cos" name='cos' class="common">
+                <label for="U">U<sub>H</sub>:</label>
+                <input type="text" id="U" name='U' class="common">
+                <table>
+                    <tr>
+                        <td>Назва ЕП</td>
+                        <td>n</td>
+                        <td>Р<sub>н</sub></td>
+                        <td>К<sub>в</sub></td>
+                        <td>tgφ</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Шліфувальний верстат
+                        </td>
+                        <td><input type="number" id="0n" name="0n"></td>
+                        <td><input type="number" step="any" id="0PH" name="0PH"></td>
+                        <td><input type="number" step="any" id="0KB" name="0KB"></td>
+                        <td><input type="number" step="any" id="0tg" name="0tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Свердлильний верстат
+                        </td>
+                        <td><input type="number" id="1n" name="1n"></td>
+                        <td><input type="number" step="any" id="1PH" name="1PH"></td>
+                        <td><input type="number" step="any" id="1KB" name="1KB"></td>
+                        <td><input type="number" step="any" id="1tg" name="1tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Фугувальний верстат
+                        </td>
+                        <td><input type="number" id="2n" name="2n"></td>
+                        <td><input type="number" step="any" id="2PH" name="2PH"></td>
+                        <td><input type="number" step="any" id="2KB" name="2KB"></td>
+                        <td><input type="number" step="any" id="2tg" name="2tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Циркулярна пила
+                        </td>
+                        <td><input type="number" id="3n" name="3n"></td>
+                        <td><input type="number" step="any" id="3PH" name="3PH"></td>
+                        <td><input type="number" step="any" id="3KB" name="3KB"></td>
+                        <td><input type="number" step="any" id="3tg" name="3tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Прес
+                        </td>
+                        <td><input type="number" id="4n" name="4n"></td>
+                        <td><input type="number" step="any" id="4PH" name="4PH"></td>
+                        <td><input type="number" step="any" id="4KB" name="4KB"></td>
+                        <td><input type="number" step="any" id="4tg" name="4tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Полірувальний верстат
+                        </td>
+                        <td><input type="number" id="5n" name="5n"></td>
+                        <td><input type="number" step="any" id="5PH" name="5PH"></td>
+                        <td><input type="number" step="any" id="5KB" name="5KB"></td>
+                        <td><input type="number" step="any" id="5tg" name="5tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Фрезерний верстат
+                        </td>
+                        <td><input type="number" id="6n" name="6n"></td>
+                        <td><input type="number" step="any" id="6PH" name="6PH"></td>
+                        <td><input type="number" step="any" id="6KB" name="6KB"></td>
+                        <td><input type="number" step="any" id="6tg" name="6tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Вентилятор
+                        </td>
+                        <td><input type="number" id="7n" name="7n"></td>
+                        <td><input type="number" step="any" id="7PH" name="7PH"></td>
+                        <td><input type="number" step="any" id="7KB" name="7KB"></td>
+                        <td><input type="number" step="any" id="7tg" name="7tg"></td>
+                    </tr>
+                </table>
+                <p class="title">Крупні ЕП що живляться від ТП</p>
+                <table>
+                    <tr>
+                        <td>
+                            Зварювальний трансформатор
+                        </td>
+                        <td><input type="number" id="8n" name="8n"></td>
+                        <td><input type="number" step="any" id="8PH" name="8PH"></td>
+                        <td><input type="number" step="any" id="8KB" name="8KB"></td>
+                        <td><input type="number" step="any" id="8tg" name="8tg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Сушильна шафа
+                        </td>
+                        <td><input type="number" id="9n" name="9n"></td>
+                        <td><input type="number" step="any" id="9PH" name="9PH"></td>
+                        <td><input type="number" step="any" id="9KB" name="9KB"></td>
+                    </tr>
+                </table>
+                <label for="total_n">n(total):</label>
+                <input type="number" id="total_n" name="total_n" class="common">
+                <label for="total_nPH">(n*P<sub>H</sub>)(total):</label>
+                <input type="number" step="any" id="total_nPH" name="total_nPH" class="common">
+                <label for="total_nPHKB">(n*P<sub>H</sub>*K<sub>B</sub>)(total):</label>
+                <input type="number" step="any" id="total_nPHKB" name="total_nPHKB" class="common">
+                <label for="total_nPHKBtg">(n*P<sub>H</sub>*K<sub>B</sub>*tgφ)(total):</label>
+                <input type="number" step="any" id="total_nPHKBtg" name="total_nPHKBtg" class="common">
+                <label for="total_nPHq">n*P<sub>H</sub><sup>2</sup>(total):</label>
+                <input type="number" step="any" id="total_nPHq" name="total_nPHq" class="common">
+                <button class="submit" type="submit">
+                    Обчислити
+                </button>
+            </form>
+        </div>
+        {{if .}}
+        <div class="calculator">
+            <p class="title">Результати приладів</p>
+                <table>
+                    <tr>
+                        <td>Назва ЕП</td>
+                        <td>n*P<sub>H</sub></td>
+                        <td>n*P<sub>H</sub>*K<sub>B</sub></td>
+                        <td>n*P<sub>H</sub>*K<sub>B</sub>*tgφ</td>
+                        <td>n*P<sub>H</sub><sup>2</sup></td>
+                        <td>I<sub>p</sub></td>
+                    </tr>
+                    <tr>
+                        <td>Шліфувальний верстат</td>
+                        <td>{{ .a.nPH }}</td>
+                        <td>{{ .a.nPHKB }}</td>
+                        <td>{{ .a.nPHKBtg }}</td>
+                        <td>{{ .a.nPHq }}</td>
+                        <td>{{ .a.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Свердлильний верстат</td>
+                        <td>{{ .b.nPH }}</td>
+                        <td>{{ .b.nPHKB }}</td>
+                        <td>{{ .b.nPHKBtg }}</td>
+                        <td>{{ .b.nPHq }}</td>
+                        <td>{{ .b.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Фугувальний верстат</td>
+                        <td>{{ .c.nPH }}</td>
+                        <td>{{ .c.nPHKB }}</td>
+                        <td>{{ .c.nPHKBtg }}</td>
+                        <td>{{ .c.nPHq }}</td>
+                        <td>{{ .c.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Циркулярна пила</td>
+                        <td>{{ .d.nPH }}</td>
+                        <td>{{ .d.nPHKB }}</td>
+                        <td>{{ .d.nPHKBtg }}</td>
+                        <td>{{ .d.nPHq }}</td>
+                        <td>{{ .d.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Прес</td>
+                        <td>{{ .e.nPH }}</td>
+                        <td>{{ .e.nPHKB }}</td>
+                        <td>{{ .e.nPHKBtg }}</td>
+                        <td>{{ .e.nPHq }}</td>
+                        <td>{{ .e.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Полірувальний верстат</td>
+                        <td>{{ .f.nPH }}</td>
+                        <td>{{ .f.nPHKB }}</td>
+                        <td>{{ .f.nPHKBtg }}</td>
+                        <td>{{ .f.nPHq }}</td>
+                        <td>{{ .f.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Фрезерний верстат</td>
+                        <td>{{ .g.nPH }}</td>
+                        <td>{{ .g.nPHKB }}</td>
+                        <td>{{ .g.nPHKBtg }}</td>
+                        <td>{{ .g.nPHq }}</td>
+                        <td>{{ .g.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Вентилятор</td>
+                        <td>{{ .h.nPH }}</td>
+                        <td>{{ .h.nPHKB }}</td>
+                        <td>{{ .h.nPHKBtg }}</td>
+                        <td>{{ .h.nPHq }}</td>
+                        <td>{{ .h.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Зварювальний трансформатор(поза ШР)</td>
+                        <td>{{ .i.nPH }}</td>
+                        <td>{{ .i.nPHKB }}</td>
+                        <td>{{ .i.nPHKBtg }}</td>
+                        <td>{{ .i.nPHq }}</td>
+                        <td>{{ .i.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>Сушильна шафа(поза ШР)</td>
+                        <td>{{ .j.nPH }}</td>
+                        <td>{{ .j.nPHKB }}</td>
+                        <td>-</td>
+                        <td>{{ .j.nPHq }}</td>
+                        <td>{{ .j.Ip }}</td>
+                    </tr>
+                </table>
+                <p class="title">Результати всіх ШР</p>
+                <table>
+                    <tr>
+                        <td>Назва ЕП</td>
+                        <td>n</td>
+                        <td>n*P<sub>H</sub></td>
+                        <td>K<sub>B</sub></td>
+                        <td>nP<sub>H</sub>K<sub>B</sub></td>
+                        <td>nP<sub>H</sub>K<sub>B</sub>tgφ</td>
+                        <td>nP<sub>H</sub><sup>2</sup></td>
+                        <td>n<sub>e</sub></td>
+                        <td>K<sub>p</sub></td>
+                        <td>P<sub>p</sub></td>
+                        <td>Q<sub>p</sub></td>
+                        <td>S<sub>p</sub></td>
+                        <td>I<sub>p</sub></td>
+                    </tr>
+                    <tr>
+                        <td>ВСЬОГО ШР1</td>
+                        <td>{{ .all_props.n }}</td>
+                        <td>{{ .all_props.nPH }}</td>
+                        <td>{{ .all_props.KB }}</td>
+                        <td>{{ .all_props.nPHKB }}</td>
+                        <td>{{ .all_props.nPHKBtg }}</td>
+                        <td>{{ .all_props.nPHq }}</td>
+                        <td>{{ .all_props.ne }}</td>
+                        <td>{{ .all_props.Kp }}</td>
+                        <td>{{ .all_props.Pp }}</td>
+                        <td>{{ .all_props.Qp }}</td>
+                        <td>{{ .all_props.Sp }}</td>
+                        <td>{{ .all_props.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>ВСЬОГО ШР2</td>
+                        <td>{{ .all_props.n }}</td>
+                        <td>{{ .all_props.nPH }}</td>
+                        <td>{{ .all_props.KB }}</td>
+                        <td>{{ .all_props.nPHKB }}</td>
+                        <td>{{ .all_props.nPHKBtg }}</td>
+                        <td>{{ .all_props.nPHq }}</td>
+                        <td>{{ .all_props.ne }}</td>
+                        <td>{{ .all_props.Kp }}</td>
+                        <td>{{ .all_props.Pp }}</td>
+                        <td>{{ .all_props.Qp }}</td>
+                        <td>{{ .all_props.Sp }}</td>
+                        <td>{{ .all_props.Ip }}</td>
+                    </tr>
+                    <tr>
+                        <td>ВСЬОГО ШР3</td>
+                        <td>{{ .all_props.n }}</td>
+                        <td>{{ .all_props.nPH }}</td>
+                        <td>{{ .all_props.KB }}</td>
+                        <td>{{ .all_props.nPHKB }}</td>
+                        <td>{{ .all_props.nPHKBtg }}</td>
+                        <td>{{ .all_props.nPHq }}</td>
+                        <td>{{ .all_props.ne }}</td>
+                        <td>{{ .all_props.Kp }}</td>
+                        <td>{{ .all_props.Pp }}</td>
+                        <td>{{ .all_props.Qp }}</td>
+                        <td>{{ .all_props.Sp }}</td>
+                        <td>{{ .all_props.Ip }}</td>
+                    </tr>
+                </table>
+                <p class="title">Всього</p>
+                <table>
+                    <tr>
+                        <td>Назва ЕП</td>
+                        <td>n</td>
+                        <td>n*P<sub>H</sub></td>
+                        <td>K<sub>B</sub></td>
+                        <td>nP<sub>H</sub>K<sub>B</sub></td>
+                        <td>nP<sub>H</sub>K<sub>B</sub>tgφ</td>
+                        <td>nP<sub>H</sub><sup>2</sup></td>
+                        <td>n<sub>e</sub></td>
+                        <td>K<sub>p</sub></td>
+                        <td>P<sub>p</sub></td>
+                        <td>Q<sub>p</sub></td>
+                        <td>S<sub>p</sub></td>
+                        <td>I<sub>p</sub></td>
+                    </tr>
+                    <tr>
+                        <td> </td>
+                        <td>{{ .total.n }}</td>
+                        <td>{{ .total.nPH }}</td>
+                        <td>{{ .total.KB }}</td>
+                        <td>{{ .total.nPHKB }}</td>
+                        <td>{{ .total.nPHKBtg }}</td>
+                        <td>{{ .total.nPHq }}</td>
+                        <td>{{ .total.ne }}</td>
+                        <td>{{ .total.Kp }}</td>
+                        <td>{{ .total.Pp }}</td>
+                        <td>{{ .total.Qp }}</td>
+                        <td>{{ .total.Sp }}</td>
+                        <td>{{ .total.Ip }}</td>
+                    </tr>
+                </table>
+            </div>
+        {{end}}
+    </body>
+</html>

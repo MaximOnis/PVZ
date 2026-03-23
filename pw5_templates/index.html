@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Калькулятор</title>
+    <style>
+        body {
+            background-color: #2a2b2a;
+        }
+        .title {
+            padding: 10px;
+            text-align: center;
+            color: darkgrey;
+            font-size: 28px;
+            font-family: 'Lucida Grande', Arial, sans-serif;
+        }
+        .calculator {
+            background-color: #3d403d;
+            border-radius: 10px;
+            box-shadow: 0 0 10px;
+            padding: 20px;
+            width: calc(100% - 80px);
+            margin-top: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 1000px;
+        }
+        .submit {
+            background-color: #393999;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            padding: 10px 32px;
+            display: block;
+            font-size: 16px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 20px;
+        }
+        .submit:hover{
+            background-color: cornflowerblue;
+            transition: 0.2s;
+        }
+        label {
+            display: block;
+            text-align: center;
+            color: antiquewhite;
+            font-size: 16px;
+            padding: 5px;
+        }
+        input {
+            display: block;
+            border-radius: 5px;
+            margin: auto;
+        }
+        table{
+            margin: auto;
+        }
+        td, tr {
+            padding: 10px;
+        }
+        select{
+            border-radius: 5px;
+            box-shadow: 0 0 5px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+        }
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .nav-item {
+            margin: 0 15px;
+            position: relative;
+        }
+        .nav-item a:hover,
+        .nav-item a.active {
+            color: #8d8acf;
+        }
+
+        .nav-item a {
+            border-radius: 0;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            padding: 5px 20px;
+            display: block;
+            background-color: rgb(51, 53, 83);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="../pw1">Практична №1</a></li>
+                <li class="nav-item"><a href="../pw2">Практична №2</a></li>
+                <li class="nav-item"><a href="../pw3">Практична №3</a></li>
+                <li class="nav-item"><a href="../pw4">Практична №4</a></li>
+                <li class="nav-item"><a href="../pw5">Практична №5</a></li>
+                <li class="nav-item"><a href="../pw6">Практична №6</a></li>
+            </ul>
+        </nav>
+    </header>
+    <p class="title">
+        Калькулятор
+    </p>
+    <div class="calculator">
+        <form action="/pw5/calc" method="post" name="calc">
+        <label>Обладнання</label>
+            <table>
+                <tr>
+                    <td>
+                        <select name="select1">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="select2">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="select3">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="select4">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="select5">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="select6">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="select7">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="select8">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Обладнання">
+                                <option value="T110">Т-110 кВ</option>
+                                <option value="T35">Т-35 кВ</option>
+                                <option value="T10k">Т-10 кВ(кабельна мережа)</option>
+                                <option value="T10p">Т-10 кВ(повітряна мережа)</option>
+                                <option value="B110">В-110 кВ(елегазовий)</option>
+                                <option value="B10m">В-10 кВ(малооливний)</option>
+                                <option value="B10v">В-10 кВ(вакуумний)</option>
+                                <option value="AB">АВ-0,38 кВ</option>
+                                <option value="ED6">ЕД 6, 10 кВ</option>
+                                <option value="ED0">ЕД 0,38 кВ</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <label>Лінії електропередач</label>
+            <table>
+                <tr>
+                    <td>
+                        <select name="line1">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Лінії електропередач">
+                                <option value="PL110">ПЛ-110 кВ</option>
+                                <option value="PL35">ПЛ-35 кВ</option>
+                                <option value="PL10">ПЛ-10 кВ</option>
+                                <option value="KL10t">КЛ-10 кВ(траншея)</option>
+                                <option value="KL10k">КЛ-10 кВ(кабельний канал)</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="line2">
+                            <option value="" selected>-0-</option>
+                            <optgroup label="Лінії електропередач">
+                                <option value="PL110">ПЛ-110 кВ</option>
+                                <option value="PL35">ПЛ-35 кВ</option>
+                                <option value="PL10">ПЛ-10 кВ</option>
+                                <option value="KL10t">КЛ-10 кВ(траншея)</option>
+                                <option value="KL10k">КЛ-10 кВ(кабельний канал)</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="len1">Довжина лінії</label>
+                        <input type="number" step="any" id="len1" name="len1">
+                    </td>
+                    <td>
+                        <label for="len2">Довжина лінії</label>
+                        <input type="number" step="any" id="len2" name="len2">
+                    </td>
+                </tr>
+            </table>
+            <label for="num">Кількість збірних шин 10 кВ, т:</label>
+            <input type="number" id="num" name="num">
+            <label>Збитки від перерв електропостачання</label>
+            <table>
+                <tr>
+                    <td>
+                        <label for="cost1">З<sub>пер.а</sub>, грн/кВт*год</label>
+                        <input type="number" step="any" id="cost1" name="cost1">
+                    </td>
+                    <td>
+                        <label for="cost2">З<sub>пер.п</sub>, грн/кВт*год</label>
+                        <input type="number" step="any" id="cost2" name="cost2">
+                    </td>
+                </tr>
+            </table>
+            <button class="submit" type="submit">
+                Обчислити
+            </button>
+        </form>
+    </div>
+    {{if .}}
+    <div class="calculator">
+        <label>{{ .result }}</label>
+    </div>
+    {{end}}
+</body>
+</html>

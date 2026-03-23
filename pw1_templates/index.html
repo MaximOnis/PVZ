@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Калькулятор</title>
+    <style>
+        body {
+            background-color: #2a2b2a;
+        }
+        .title {
+            padding: 10px;
+            text-align: center;
+            color: darkgrey;
+            font-size: 28px;
+            font-family: 'Lucida Grande', Arial, sans-serif;
+        }
+        .calculator {
+            background-color: #3d403d;
+            border-radius: 10px;
+            box-shadow: 0 0 10px;
+            padding: 20px;
+            width: calc(100% - 80px);
+            margin-top: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 1000px;
+        }
+        .submit {
+            background-color: #393999;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            padding: 10px 32px;
+            display: block;
+            font-size: 16px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 20px;
+        }
+        .submit:hover{
+            background-color: cornflowerblue;
+            transition: 0.2s;
+        }
+        label {
+            color: antiquewhite;
+            font-size: 16px;
+            padding: 5px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+        }
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .nav-item {
+            margin: 0 15px;
+            position: relative;
+        }
+        .nav-item a:hover,
+        .nav-item a.active {
+            color: #8d8acf;
+        }
+
+        .nav-item a {
+            border-radius: 0;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            padding: 5px 20px;
+            display: block;
+            background-color: rgb(51, 53, 83);
+        }
+        p{
+            color: #bfbfbf; 
+        }
+        hr{
+            color: #bfbfbf; 
+        }
+        td, tr {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="../pw1">Практична №1</a></li>
+                <li class="nav-item"><a href="../pw2">Практична №2</a></li>
+                <li class="nav-item"><a href="../pw3">Практична №3</a></li>
+                <li class="nav-item"><a href="../pw4">Практична №4</a></li>
+                <li class="nav-item"><a href="../pw5">Практична №5</a></li>
+                <li class="nav-item"><a href="../pw6">Практична №6</a></li>
+            </ul>
+        </nav>
+    </header>
+    <p class="title">
+        Калькулятор
+    </p>
+    <div class="calculator">
+        <form action="/pw1/calc1" method="post" name="calc1">
+        <label>Завдання №1</label>
+            <table>
+                <tr>
+                    <td>
+                        <label for="HP">HP, %:</label>
+                        <input type="text" id="HP" name="HP" class="form-control">
+                    </td>
+                    <td>
+                        <label for="CP">CP, %:</label>
+                        <input type="text" id="CP" name="CP" class="form-control">
+                    </td>
+                    <td>
+                        <label for="SP">SP, %:</label>
+                        <input type="text" id="SP" name="SP" class="form-control">
+                    </td>
+                    <td>
+                        <label for="NP">NP, %:</label>
+                        <input type="text" id="NP" name="NP" class="form-control">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="OP">OP, %:</label>
+                        <input type="text" id="OP" name="OP" class="form-control">
+                    </td>
+                    <td>
+                        <label for="WP">WP, %:</label>
+                        <input type="text" id="WP" name="WP" class="form-control">
+                    </td>
+                    <td>
+                        <label for="AP">AP, %:</label>
+                        <input type="text" id="AP" name="AP" class="form-control">
+                    </td>
+                </tr>
+            </table>
+            
+            <button class="submit" type="submit">
+                Обчислити
+            </button>
+        </form>
+    </div>
+    <div class="calculator">
+        <form action="/pw1/calc2" method="post" name="calc2">
+        <label>Завдання №2</label>
+            <table>
+                <tr>
+                    <td>
+                        <label for="C">Вуглець, %:</label>
+                        <input type="text" id="C" name="C" class="form-control">
+                    </td>
+                    <td>
+                        <label for="H">Водень, %:</label>
+                        <input type="text" id="H" name="H" class="form-control">
+                    </td>
+                    <td>
+                        <label for="O">Кисень, %:</label>
+                        <input type="text" id="O" name="O" class="form-control">
+                    </td>
+                    <td>
+                        <label for="S">Сірка, %:</label>
+                        <input type="text" id="S" name="S" class="form-control">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="V">Ванадій, мг/кг:</label>
+                        <input type="text" id="V" name="V" class="form-control">
+                    </td>
+                    <td>
+                        <label for="W">Вологість, %:</label>
+                        <input type="text" id="W" name="W" class="form-control">
+                    </td>
+                    <td>
+                        <label for="A">Зола, %:</label>
+                        <input type="text" id="A" name="A" class="form-control">
+                    </td>
+                    <td>
+                        <label for="Q">Qdaf:</label>
+                        <input type="text" id="Q" name="Q" class="form-control">
+                    </td>
+                </tr>
+            </table>
+            <button class="submit" type="submit">
+                Обчислити
+            </button>
+        </form>
+    </div>
+    {{if .dict_C}}
+    <div class="calculator">
+        <p class="title">Результати завдання №1</p>
+        <p>Cклад сухої маси:</p>
+        <p>H<sup>С</sup>: {{.dict_C.HC}} %</p>
+        <p>C<sup>С</sup>: {{.dict_C.CC}} %</p>
+        <p>S<sup>С</sup>: {{.dict_C.SC}} %</p>
+        <p>N<sup>С</sup>: {{.dict_C.NC}} %</p>
+        <p>O<sup>С</sup>: {{.dict_C.OC}} %</p>
+        <p>A<sup>С</sup>: {{.dict_C.AC}} %</p>
+        <hr>
+        <p>Склад горючої маси:</p>
+        <p>H<sup>G</sup>: {{.dict_G.HG}} %</p>
+        <p>C<sup>G</sup>: {{.dict_G.CG}} %</p>
+        <p>S<sup>G</sup>: {{.dict_G.SG}} %</p>
+        <p>N<sup>G</sup>: {{.dict_G.NG}} %</p>
+        <p>O<sup>G</sup>: {{.dict_G.OG}} %</p>
+        <hr>
+        <p>Нижча теплота згоряння:</p>
+        <p>Q<sup>P</sup><sub>H</sub>: {{.dict_Q.QPH}} МДж/кг</p>
+        <p>Q<sup>C</sup><sub>H</sub>: {{.dict_Q.QCH}} МДж/кг</p>
+        <p>Q<sup>G</sup><sub>H</sub>: {{.dict_Q.QGH}} МДж/кг</p>
+    </div>
+    {{end}}
+
+
+    {{if .CP}}
+    <div class="calculator">
+        <p class="title">Результати завдання №2:</p>
+        <p>Склад палива на робочу масу:</p>
+        <p>C<sup>P</sup>: {{.CP}} %</p>
+        <p>H<sup>P</sup>: {{.HP}} %</p>
+        <p>O<sup>P</sup>: {{.OP}} %</p>
+        <p>S<sup>P</sup>: {{.SP}} %</p>
+        <p>A<sup>P</sup>: {{.AP}} %</p>
+        <p>W<sup>P</sup>: {{.W}} %</p>
+        <p>V<sup>P</sup>: {{.VP}} мг/кг</p>
+        <hr>
+        <p>Нижча теплота згоряння:</p>
+        <p>Q<sup>daf</sup>: {{.QP}} МДж/кг</p>
+    </div>
+    {{end}}
+</body>
+</html>
